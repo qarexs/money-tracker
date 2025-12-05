@@ -2,7 +2,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import {
-  NCard, NButton, NIcon, NSpace, NModal, NText, useMessage
+  NCard, NButton, NIcon, NSpace, NModal, useMessage
 } from 'naive-ui'
 import {
   CloudDownloadOutline,
@@ -10,8 +10,6 @@ import {
   AlertCircleOutline
 } from '@vicons/ionicons5'
 import { DataService } from '../../services/dataService.ts'
-import { useAccountStore } from '../../stores/accountStore.ts'
-import { useCategoryStore } from '../../stores/categoryStore.ts'
 
 const message = useMessage()
 const showConfirmModal = ref(false) // 控制确认弹窗
@@ -37,7 +35,7 @@ const triggerFileSelect = () => {
 const handleFileChange = (event: Event) => {
   const target = event.target as HTMLInputElement
   if (target.files && target.files.length > 0) {
-    tempFile.value = target.files[0]
+    tempFile.value = target.files[0]?? null
     showConfirmModal.value = true // 选完文件后，弹出确认框，防止手滑
     // 清空 input，否则下次选同一个文件不会触发 change 事件
     target.value = ''

@@ -1,7 +1,7 @@
 <!-- src/views/Dashboard.vue -->
 <script setup lang="ts">
 import { 
-  NGrid, NGi, NCard, NStatistic, NIcon, NSpace, NTag ,NSpin
+  NGrid, NGi, NCard, NStatistic, NIcon, NSpace,NSpin
 } from 'naive-ui'
 import { 
   ArrowUpCircleOutline, 

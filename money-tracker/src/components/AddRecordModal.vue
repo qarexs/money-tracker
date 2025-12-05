@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, reactive, onMounted } from 'vue'
+import { ref, reactive} from 'vue'
 import { 
   NModal, NTabs, NTabPane, NForm, NFormItem, 
   NInputNumber, NDatePicker, NSelect, NInput, NButton, 
@@ -8,7 +8,6 @@ import {
 import { useCategoryStore } from '../stores/categoryStore'
 import { useAccountStore } from '../stores/accountStore'
 import { RecordService } from '../services/recordService'
-import type { Record } from '../models/types'
 import { useTagStore } from '../stores/tagStore'
 
 const tagStore = useTagStore()
@@ -40,7 +39,7 @@ const open = () => {
   
   // 如果账户没选，默认选第一个
   if (!formModel.accountId && accountStore.accounts.length > 0) {
-    formModel.accountId = accountStore.accounts[0].id
+    formModel.accountId = accountStore.accounts[0]?.id ?? ''
   }
 }
 

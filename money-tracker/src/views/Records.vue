@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {ref, onMounted, computed} from 'vue'
+import {ref, onMounted} from 'vue'
 import { NCard, NEmpty, NSpin } from 'naive-ui'
 import { RecordService } from '../services/recordService'
 import type { RecordVO } from '../models/types'

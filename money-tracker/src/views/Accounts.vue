@@ -5,8 +5,7 @@ import { NGrid, NGi, NCard, NStatistic, NIcon, NButton, NEmpty } from 'naive-ui'
 import { 
   WalletOutline, 
   CardOutline, 
-  LogoWechat, 
-  LogoAlipay,
+  LogoWechat,
   AddOutline 
 } from '@vicons/ionicons5'
 import { useAccountStore } from '../stores/accountStore' // 引入 Store

@@ -114,11 +114,20 @@ export interface Account {
     /** 账户颜色代码（用于前端展示区分） */
     color: string;
 
+    icon: string
+
     /** 是否计入总资产统计（如信用卡欠款可不计入） */
     includeInTotal: boolean;
 
     /** 排序字段（数字越小，排序越靠前） */
     sort: number;
+
+    isArchived?: boolean
+    createdAt?: string
+    updatedAt?: string
+
+
+
 }
 
 /**

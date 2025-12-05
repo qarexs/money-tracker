@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { ref, reactive, onMounted } from 'vue'
+import { ref, reactive } from 'vue'
 import {
-  NList, NListItem, NThing, NButton, NIcon, NTag, NModal, NForm, NFormItem, NInput, NColorPicker, NGrid, NGi, useMessage, NPopconfirm
+   NButton, NIcon,  NModal, NForm, NFormItem, NInput, NColorPicker, NGrid, NGi, useMessage, NPopconfirm
 } from 'naive-ui'
-import { AddOutline, TrashOutline, CreateOutline } from '@vicons/ionicons5'
+import { AddOutline, TrashOutline} from '@vicons/ionicons5'
 import * as Ionicons from '@vicons/ionicons5'
 import IconSelector from '../IconSelector.vue' // 引入刚才写的组件
 import { useCategoryStore } from '../../stores/categoryStore'

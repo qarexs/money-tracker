@@ -15,10 +15,10 @@ const defaultExpenseCategories = [
 
 // 预设的账户
 const defaultAccounts = [
-  { name: '现金钱包', type: 'cash', balance: 0, color: '#1890ff' },
-  { name: '微信零钱', type: 'digital', balance: 0, color: '#52c41a' },
-  { name: '支付宝', type: 'digital', balance: 0, color: '#1677ff' },
-  { name: '信用卡', type: 'credit', balance: 0, color: '#f5222d' }, // 负债通常也是 0 起步，记账时变负
+  { name: '现金钱包', type: 'cash', balance: 0, color: '#1890ff', icon: 'Wallet' },
+  { name: '微信零钱', type: 'digital', balance: 0, color: '#52c41a', icon: 'Chatbubbles' },
+  { name: '支付宝', type: 'digital', balance: 0, color: '#1677ff', icon: 'Card'  },
+  { name: '信用卡', type: 'credit', balance: 0, color: '#f5222d', icon: 'Card' }, // 负债通常也是 0 起步，记账时变负
 ]
 
 export class InitDataService {
@@ -38,7 +38,7 @@ export class InitDataService {
         sort: index,
         isSystem: true
       }))
-      
+
       // 批量插入
       await db.categories.bulkAdd(categories)
     }
@@ -55,8 +55,12 @@ export class InitDataService {
         initialBalance: a.balance,
         currency: 'CNY',
         color: a.color,
-        includeInTotal: true,
-        sort: index
+          icon: a.icon,
+          includeInTotal: true,
+        sort: index,
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString()
+
       }))
 
       await db.accounts.bulkAdd(accounts)

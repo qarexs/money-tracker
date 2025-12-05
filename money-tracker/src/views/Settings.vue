@@ -1,6 +1,5 @@
 <!-- src/views/Settings.vue -->
 <script setup lang="ts">
-import { ref } from 'vue'
 import { NTabs, NTabPane } from 'naive-ui'
 // 引入各个子模块组件
 import DataBackupSettings from '../components/settings/DataBackupSettings.vue' // 原来的备份逻辑拆出去

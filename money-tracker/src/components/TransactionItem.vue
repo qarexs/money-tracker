@@ -7,7 +7,7 @@ import * as Ionicons from '@vicons/ionicons5'
 import type { RecordVO } from '../models/types'
 import { RecordService } from '../services/recordService' // 引入 Service
 import dayjs from 'dayjs'
-import { NTag, NSpace } from 'naive-ui'
+import { NTag } from 'naive-ui'
 
 const props = defineProps<{
   record: RecordVO
