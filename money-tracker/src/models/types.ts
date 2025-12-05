@@ -38,7 +38,6 @@ export interface Account {
 }
 
 // 扩展 Record 接口，包含展示所需的冗余字段
-// 相当于 Java 的 UserVO extends UserEntity
 export interface RecordVO extends Record {
   categoryName: string
   categoryIcon: string

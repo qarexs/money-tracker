@@ -1,7 +1,6 @@
 import { db } from '../db'
 import type { Record } from '../models/types'
 import { v4 as uuidv4 } from 'uuid'
-import dayjs from 'dayjs'
 import { useCategoryStore } from '../stores/categoryStore'
 import { useAccountStore } from '../stores/accountStore'
 import type { RecordVO } from '../models/types'
