@@ -3,7 +3,7 @@
 import { h, ref } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { NButton } from 'naive-ui' // 别忘了引入 NButton
-import { AddOutline } from '@vicons/ionicons5'
+import { AddOutline} from '@vicons/ionicons5'
 import AddRecordModal from '../components/AddRecordModal.vue' // 引入组件
 import { NDatePicker } from 'naive-ui'
 import { useAppStore } from '../stores/appStore'
@@ -21,7 +21,8 @@ import {
 import { 
   BookOutline as BookIcon, 
   PieChartOutline as ChartIcon, 
-  WalletOutline as WalletIcon 
+  WalletOutline as WalletIcon,
+  SettingsOutline as SettingsIcon
 } from '@vicons/ionicons5'
 
 const appStore = useAppStore()
@@ -41,6 +42,11 @@ const menuOptions = [
     label: '资产账户',
     key: 'accounts',
     icon: () => h(NIcon, null, { default: () => h(WalletIcon) })
+  },
+  {
+    label: '系统设置',
+    key: 'settings', // 对应 router 的 name
+    icon: () => h(NIcon, null, { default: () => h(SettingsIcon) })
   }
 ]
 const router = useRouter()
