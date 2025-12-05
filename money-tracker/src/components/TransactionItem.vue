@@ -7,6 +7,7 @@ import * as Ionicons from '@vicons/ionicons5'
 import type { RecordVO } from '../models/types'
 import { RecordService } from '../services/recordService' // 引入 Service
 import dayjs from 'dayjs'
+import { NTag, NSpace } from 'naive-ui'
 
 const props = defineProps<{
   record: RecordVO
@@ -53,10 +54,25 @@ const formatTime = (isoString: string) => {
       
       <div>
         <div class="font-medium text-gray-800">{{ record.categoryName }}</div>
-        <div class="text-xs text-gray-400 flex items-center gap-1">
+        <div class="text-xs text-gray-400 flex items-center gap-2 mt-1">
           <span>{{ formatTime(record.date) }}</span>
           <span>·</span>
           <span>{{ record.accountName }}</span>
+          <!-- 标签展示区 -->
+          <div v-if="record.tags && record.tags.length > 0" class="flex gap-1">
+            <!-- size="small" :bordered="false" 让它看起来轻量一点 -->
+            <n-tag
+                v-for="tag in record.tags"
+                :key="tag"
+                size="small"
+                :bordered="false"
+                type="info"
+                class="scale-90 origin-left"
+            >
+              #{{ tag }}
+            </n-tag>
+
+          </div>
           <span v-if="record.remark" class="text-gray-300">| {{ record.remark }}</span>
         </div>
       </div>

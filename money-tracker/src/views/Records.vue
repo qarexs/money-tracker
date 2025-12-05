@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import {ref, onMounted, computed} from 'vue'
 import { NCard, NEmpty, NSpin } from 'naive-ui'
 import { RecordService } from '../services/recordService'
 import type { RecordVO } from '../models/types'
@@ -7,9 +7,12 @@ import TransactionItem from '../components/TransactionItem.vue' // 引入刚才�
 import dayjs from 'dayjs'
 import { watch } from 'vue' // 引入 watch
 import { useAppStore } from '../stores/appStore'
+import { useTagStore } from '../stores/tagStore'
 
-
+const tagStore = useTagStore()
 const appStore = useAppStore()
+
+const selectedTag = ref()
 // 数据状态
 const loading = ref(true)
 const groupedRecords = ref<Record<string, RecordVO[]>>({}) // Map<String, List<RecordVO>>
@@ -31,7 +34,12 @@ const loadData = async () => {
       if (!groups[dayKey]) groups[dayKey] = []
       groups[dayKey].push(item)
     })
-    
+    //标签过滤
+    if (selectedTag.value) {
+      list.filter(r => r.tags && r.tags.includes(selectedTag.value))
+    }
+
+
     groupedRecords.value = groups
   } finally {
     loading.value = false
@@ -61,6 +69,10 @@ const formatDateTitle = (dateStr: string) => {
   if (date.isSame(dayjs().subtract(1, 'day'), 'day')) return '昨天'
   return date.format('MM月DD日 dddd') // dddd 是星期几
 }
+
+
+
+
 </script>
 
 <template>
@@ -69,6 +81,13 @@ const formatDateTitle = (dateStr: string) => {
     <div class="flex justify-between items-center mb-6">
       <h2 class="text-2xl font-bold">账单流水</h2>
       <!-- 这里以后可以放月份选择器 -->
+      <n-select
+          v-model:value="selectedTag"
+          :options="tagStore.options"
+          placeholder="按标签筛选"
+          clearable
+          @update:value="loadData"
+      />
     </div>
 
     <n-spin :show="loading">

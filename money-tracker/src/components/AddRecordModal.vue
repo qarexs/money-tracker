@@ -9,7 +9,9 @@ import { useCategoryStore } from '../stores/categoryStore'
 import { useAccountStore } from '../stores/accountStore'
 import { RecordService } from '../services/recordService'
 import type { Record } from '../models/types'
+import { useTagStore } from '../stores/tagStore'
 
+const tagStore = useTagStore()
 const message = useMessage()
 const categoryStore = useCategoryStore()
 const accountStore = useAccountStore()
@@ -24,6 +26,7 @@ const formModel = reactive({
   categoryId: null as string | null, // 选中的分类ID
   accountId: null as string | null,  // 选中的账户ID
   date: Date.now(),
+  tags: [] as string[],
   remark: ''
 })
 
@@ -33,6 +36,7 @@ const open = () => {
   // 每次打开时，重新拉取一下最新的分类和账户数据，防止有更新
   categoryStore.fetchCategories()
   accountStore.fetchAccounts()
+  tagStore.fetchTags()
   
   // 如果账户没选，默认选第一个
   if (!formModel.accountId && accountStore.accounts.length > 0) {
@@ -69,6 +73,7 @@ const handleSubmit = async () => {
       categoryId: formModel.categoryId,
       accountId: formModel.accountId,
       date: new Date(formModel.date).toISOString(), // 转 ISO 字符串存储
+      tags: formModel.tags,
       remark: formModel.remark
     })
 
@@ -133,6 +138,18 @@ defineExpose({ open })
             </div>
           </n-gi>
         </n-grid>
+      </n-form-item>
+
+      <!-- === 新增：标签输入框 === -->
+      <n-form-item label="标签">
+        <n-select
+            v-model:value="formModel.tags"
+            multiple
+            filterable
+            tag
+            placeholder="输入标签后回车，或选择已有标签"
+            :options="tagStore.options"
+        />
       </n-form-item>
 
       <!-- 4. 账户与时间 -->
